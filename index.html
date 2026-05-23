@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Flower Letter</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  overflow-y:auto;
+  background:
+  radial-gradient(circle at top,#fff9f2 0%,#f2e6d8 40%,#d9c6ae 100%);
+  font-family:'Poppins',sans-serif;
+  position:relative;
+  padding:40px 20px 80px;
+}
+
+/* cinematic light */
+
+.light{
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,rgba(255,255,255,.45),transparent 70%);
+  top:-300px;
+  left:-200px;
+  filter:blur(40px);
+  z-index:0;
+  pointer-events:none;
+}
+
+/* leaf rain */
+
+.leaf{
+  position:fixed;
+  top:-10%;
+  z-index:1;
+  opacity:.75;
+  border-radius:50% 0 50% 50%;
+  animation:fall linear infinite;
+  pointer-events:none;
+}
+
+@keyframes fall{
+
+  0%{
+    transform:
+    translateY(-10vh)
+    translateX(0px)
+    rotate(0deg);
+    opacity:0;
+  }
+
+  10%{
+    opacity:.9;
+  }
+
+  100%{
+    transform:
+    translateY(120vh)
+    translateX(120px)
+    rotate(360deg);
+    opacity:0;
+  }
+
+}
+
+/* container */
+
+.container{
+  width:100%;
+  max-width:430px;
+  margin:auto;
+  position:relative;
+  z-index:5;
+  text-align:center;
+  animation:show 1.4s ease;
+}
+
+@keyframes show{
+
+  from{
+    opacity:0;
+    transform:translateY(50px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+h1{
+  font-size:64px;
+  color:#3c3024;
+  font-family:'Cormorant Garamond',serif;
+  text-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.subtitle{
+  margin-top:8px;
+  margin-bottom:35px;
+  font-size:12px;
+  letter-spacing:5px;
+  color:#786b5d;
+}
+
+/* bouquet */
+
+.bouquet{
+  width:340px;
+  height:560px;
+  margin:auto;
+  position:relative;
+  animation:float 5s ease-in-out infinite;
+}
+
+@keyframes float{
+
+  0%,100%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-15px);
+  }
+
+}
+
+/* wrapper */
+
+.wrap-back{
+  position:absolute;
+  width:270px;
+  height:290px;
+  background:#b89e80;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%) rotate(45deg);
+  border-radius:24px;
+  box-shadow:
+  0 20px 50px rgba(0,0,0,.18);
+}
+
+.wrap-front{
+  position:absolute;
+  width:230px;
+  height:250px;
+  background:#f1e5d2;
+  left:50%;
+  bottom:45px;
+  transform:translateX(-50%) rotate(45deg);
+  border-radius:20px;
+}
+
+.ribbon{
+  position:absolute;
+  width:100px;
+  height:20px;
+  background:#7a5e4a;
+  left:50%;
+  bottom:105px;
+  transform:translateX(-50%);
+  border-radius:999px;
+  z-index:5;
+}
+
+/* generic flower */
+
+.flower{
+  position:absolute;
+}
+
+.stem{
+  position:absolute;
+  width:3px;
+  background:#5b744f;
+  left:50%;
+}
+
+/* edelweiss */
+
+.edelweiss .stem{
+  height:150px;
+  top:20px;
+}
+
+.edelweiss-petal{
+  position:absolute;
+  width:30px;
+  height:12px;
+  background:white;
+  border-radius:999px;
+  transform-origin:left center;
+  box-shadow:0 2px 10px rgba(0,0,0,.12);
+}
+
+.edelweiss-center{
+  position:absolute;
+  width:13px;
+  height:13px;
+  background:#d9b448;
+  border-radius:50%;
+  left:8px;
+  top:8px;
+}
+
+/* rose */
+
+.rose .stem{
+  height:140px;
+  top:30px;
+}
+
+.rose-flower{
+  width:48px;
+  height:48px;
+  position:relative;
+}
+
+.rose-petal{
+  position:absolute;
+  width:26px;
+  height:26px;
+  background:#ff4f89;
+  border-radius:50%;
+}
+
+.r1{
+  top:0;
+  left:11px;
+}
+
+.r2{
+  top:11px;
+  left:0;
+}
+
+.r3{
+  top:11px;
+  right:0;
+}
+
+.r4{
+  bottom:0;
+  left:11px;
+}
+
+.rose-center{
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:#c2185b;
+  border-radius:50%;
+  left:15px;
+  top:15px;
+}
+
+/* sunflower */
+
+.sunflower .stem{
+  height:160px;
+  top:30px;
+}
+
+.sunflower-flower{
+  width:55px;
+  height:55px;
+  position:relative;
+}
+
+.sun-petal{
+  position:absolute;
+  width:18px;
+  height:30px;
+  background:#ffcb2f;
+  border-radius:999px;
+  left:18px;
+  top:18px;
+  transform-origin:center 38px;
+}
+
+.sun-center{
+  position:absolute;
+  width:26px;
+  height:26px;
+  background:#5b4034;
+  border-radius:50%;
+  left:14px;
+  top:14px;
+}
+
+/* letter */
+
+.letter{
+  margin-top:25px;
+  background:rgba(255,255,255,.7);
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:35px;
+  padding:35px 30px;
+  box-shadow:
+  0 15px 40px rgba(0,0,0,.08);
+}
+
+.letter h2{
+  font-size:42px;
+  margin-bottom:20px;
+  color:#3c3024;
+  font-family:'Cormorant Garamond',serif;
+}
+
+.letter p{
+  line-height:2.1;
+  font-size:15px;
+  color:#4c4035;
+}
+
+/* button */
+
+.music-btn{
+  margin-top:28px;
+  border:none;
+  background:#6f5643;
+  color:white;
+  padding:14px 28px;
+  border-radius:999px;
+  font-size:13px;
+  letter-spacing:3px;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:
+  0 10px 25px rgba(0,0,0,.15);
+}
+
+.music-btn:hover{
+  transform:scale(1.06);
+}
+
+/* mobile */
+
+@media(max-width:480px){
+
+  h1{
+    font-size:50px;
+  }
+
+  .bouquet{
+    transform:scale(.92);
+    margin-left:-8px;
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="light"></div>
+
+<!-- LEAF RAIN -->
+
+<script>
+
+const colors=[
+'#f5e8d3',
+'#d8c5a3',
+'#b89e80',
+'#fff1db',
+'#ceb28f'
+];
+
+for(let i=0;i<80;i++){
+
+  const leaf=document.createElement('div');
+
+  leaf.classList.add('leaf');
+
+  const size=6+Math.random()*12;
+
+  leaf.style.width=size+'px';
+  leaf.style.height=size*1.6+'px';
+
+  leaf.style.left=Math.random()*100+'%';
+
+  leaf.style.background=
+  colors[Math.floor(Math.random()*colors.length)];
+
+  leaf.style.animationDuration=
+  10+Math.random()*12+'s';
+
+  leaf.style.animationDelay=
+  Math.random()*10+'s';
+
+  document.body.appendChild(leaf);
+
+}
+
+</script>
+
+<div class="container">
+
+<h1>Flowers</h1>
+
+<div class="subtitle">
+A BOUQUET & LITTLE LETTER
+</div>
+
+<!-- BOUQUET -->
+
+<div class="bouquet">
+
+<div class="wrap-back"></div>
+<div class="wrap-front"></div>
+<div class="ribbon"></div>
+
+<script>
+
+const bouquet=document.currentScript.parentElement;
+
+/* edelweiss */
+
+function edelweiss(x,y){
+
+const flower=document.createElement('div');
+
+flower.className='flower edelweiss';
+
+flower.style.left=x+'px';
+flower.style.top=y+'px';
+
+flower.innerHTML=`
+
+<div class="stem"></div>
+
+<div class="edelweiss-petal"
+style="transform:rotate(0deg) translateX(10px);"></div>
+
+<div class="edelweiss-petal"
+style="transform:rotate(72deg) translateX(10px);"></div>
+
+<div class="edelweiss-petal"
+style="transform:rotate(144deg) translateX(10px);"></div>
+
+<div class="edelweiss-petal"
+style="transform:rotate(216deg) translateX(10px);"></div>
+
+<div class="edelweiss-petal"
+style="transform:rotate(288deg) translateX(10px);"></div>
+
+<div class="edelweiss-center"></div>
+
+`;
+
+bouquet.appendChild(flower);
+
+}
+
+/* rose */
+
+function rose(x,y){
+
+const flower=document.createElement('div');
+
+flower.className='flower rose';
+
+flower.style.left=x+'px';
+flower.style.top=y+'px';
+
+flower.innerHTML=`
+
+<div class="stem"></div>
+
+<div class="rose-flower">
+
+<div class="rose-petal r1"></div>
+<div class="rose-petal r2"></div>
+<div class="rose-petal r3"></div>
+<div class="rose-petal r4"></div>
+
+<div class="rose-center"></div>
+
+</div>
+
+`;
+
+bouquet.appendChild(flower);
+
+}
+
+/* sunflower */
+
+function sunflower(x,y){
+
+const flower=document.createElement('div');
+
+flower.className='flower sunflower';
+
+flower.style.left=x+'px';
+flower.style.top=y+'px';
+
+flower.innerHTML=`
+
+<div class="stem"></div>
+
+<div class="sunflower-flower">
+
+<div class="sun-petal"
+style="transform:rotate(0deg) translateY(-22px);"></div>
+
+<div class="sun-petal"
+style="transform:rotate(45deg) translateY(-22px);"></div>
+
+<div class="sun-petal"
+style="transform:rotate(90deg) translateY(-22px);"></div>
+
+<div class="sun-petal"
+style="transform:rotate(135deg) translateY(-22px);"></div>
+
+<div class="sun-petal"
+style="transform:rotate(180deg) translateY(-22px);"></div>
+
+<div class="sun-petal"
+style="transform:rotate(225deg) translateY(-22px);"></div>
+
+<div class="sun-petal"
+style="transform:rotate(270deg) translateY(-22px);"></div>
+
+<div class="sun-petal"
+style="transform:rotate(315deg) translateY(-22px);"></div>
+
+<div class="sun-center"></div>
+
+</div>
+
+`;
+
+bouquet.appendChild(flower);
+
+}
+
+/* SUPER RAME */
+
+sunflower(20,10);
+sunflower(75,0);
+sunflower(130,15);
+sunflower(185,5);
+sunflower(245,20);
+
+edelweiss(10,110);
+edelweiss(55,80);
+edelweiss(105,60);
+edelweiss(150,90);
+edelweiss(200,70);
+edelweiss(245,110);
+
+rose(20,180);
+rose(70,160);
+rose(125,175);
+rose(180,160);
+rose(240,190);
+
+edelweiss(45,240);
+edelweiss(105,225);
+edelweiss(165,235);
+edelweiss(225,245);
+
+rose(80,290);
+rose(170,300);
+
+</script>
+
+</div>
+
+<!-- LETTER -->
+
+<div class="letter">
+
+<h2>A Little Letter</h2>
+
+<p>
+
+Untuk seseorang yang menerima bunga ini,
+<br><br>
+
+semogaa setiappp hari kamuu dipenuhiii
+hal-hal hangatt bngtt,
+tenang,
+ademm,
+dan indah seperti buket kecil yang aku bkinn iniii.
+<br><br>
+
+edelweiss tuh untuk ketulusan,
+mawar untuk rasa yang indahhh bngtt,
+dan bunga mataharii
+untuk kebahagiaan yang selalu mencari cahaya kayak kamuuu.
+<br><br>
+
+makasi yaa udah hadir
+dan menjadi bagian
+dari banyak cerita akuuu yang berarti.
+<br><br>
+
+maaf ya kalau effort aku modal ngodink.
+aku bukan ga mampu beliin kamu bunga nyaa tapi
+economy killin ma self.
+love u sayangkuu maaf yaa maafff bngt kalau akuuu
+belum bisa jadi tipe kamuuu
+
+</p>
+
+</div>
+
+<!-- MUSIC -->
+
+<button
+class="music-btn"
+onclick="toggleMusic()">
+
+PLAY / PAUSE MUSIC
+
+</button>
+
+<audio
+id="music"
+loop
+src="ssstik.io_1779557223333.mp3">
+</audio>
+
+</div>
+
+<script>
+
+const music=
+document.getElementById('music');
+
+function toggleMusic(){
+
+if(music.paused){
+
+music.play();
+
+}else{
+
+music.pause();
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
